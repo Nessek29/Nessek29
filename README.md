@@ -2,13 +2,7 @@
 
 Hi, I'm Simbil, a software developer in Ottawa. I build full-stack web apps, and I'm now adding AI and automation to them. I recently completed the Web Development and Internet Applications program at Algonquin College, and I'm looking for my next role. The little character up there is my GitHub avatar. I gave it legs and a job.
 
-## Now building
-
-<a href="https://github.com/Nessek29/Landly"><img src="assets/landly.svg" width="100%" alt="Landly: a gentler welcome to Canada. Your first 90 days, organized. Built with Next.js, React, TypeScript and Tailwind."></a>
-
-A settlement guide for newcomers to Canada, in English and French, with Arabic planned.
-
-## More projects
+## Projects
 
 <p>
 <a href="https://github.com/Nessek29/Academic-Record-Management-System"><img src="assets/records.svg" width="49%" alt="Academic Records: student and course management with C#, ASP.NET Core and SQL Server"></a>

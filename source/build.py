@@ -58,9 +58,6 @@ def runs(row):
         if row[i] == "1": yield i, j - i
         i = j
 
-def leaf(cx, cy, s, c):
-    return (f'<path transform="translate({cx} {cy}) scale({s})" fill="{c}" d="M0,-100 L14,-66 L30,-72 L26,-36 L58,-56 L50,-22 L96,-12 L70,18 L84,40 L36,32 L8,38 L6,60 L-6,60 L-8,38 L-36,32 L-84,40 L-70,18 L-96,-12 L-50,-22 L-58,-56 L-26,-36 L-30,-72 L-14,-66 Z"/>')
-
 # ------------------------------------------------------------------ hero
 def hero():
     W, Hh, G = 1280, 600, 500
@@ -142,26 +139,6 @@ def hero():
     b += [text("Software Developer", 62, 98, 56, INK), text("Useful apps for real people. Ottawa, Canada", 64, 146, 28, INK, "body")]
     svg("hero", W, Hh, "Simbil Nessek, Software Developer. Useful apps for real people. Ottawa, Canada.", "".join(b), css, 24)
 
-# ------------------------------------------------------------------ Landly
-def landly():
-    W, Hh = 1280, 520; b = [r(0, 0, W, Hh, "#f3dedb"), f'<circle cx="1010" cy="190" r="330" fill="{CREAM}"/>']
-    b.append('<path d="M0 520V430C220 350 420 440 640 400S1040 320 1280 380V520Z" fill="#c9ead6"/>')
-    b.append('<path d="M420 520C560 430 760 500 860 440S900 390 1000 372" fill="none" stroke="#1e9e6a" stroke-width="30" stroke-linecap="round"/>')
-    b.append('<path class="dash" d="M420 520C560 430 760 500 860 440S900 390 1000 372" fill="none" stroke="#faf7f2" stroke-width="4" stroke-dasharray="16 18"/>')
-    b += [f'<g class="sway">{leaf(1000, 226, 2.05, RED)}</g>',
-          f'<path fill="#faf7f2" d="M1000 160L1070 222H1053V276H947V222H930Z"/>', r(984, 236, 32, 40, "#0f7a52"),
-          '<path d="M1000 276C978 316 1022 340 1000 374" fill="none" stroke="#1e9e6a" stroke-width="16" stroke-linecap="round"/>']
-    case = r(770, 398, 60, 46, RED) + r(770, 414, 60, 6, "#7c1d1d") + r(788, 388, 24, 5, INK) + r(788, 388, 5, 12, INK) + r(807, 388, 5, 12, INK)
-    b += [f'<g class="walk">{mascot(718, 446, 18)}{case}</g>']
-    b += [f'<g class="fall f{i}">{leaf(x, y, .13, c)}</g>' for i, (x, y, c) in enumerate(((700,120,RED),(800,70,CORAL),(1200,150,RED),(1225,300,CORAL)))]
-    b += [text("Landly", 62, 138, 104, RED), text("A gentler welcome to Canada.", 66, 200, 34, INK, "body"),
-          text("Your first 90 days, organized.", 66, 244, 34, INK, "body"),
-          text("English and French", 66, 312, 27, "#0b6343", "body"), text("Next.js, React, TypeScript, Tailwind", 66, 350, 27, "#0b6343", "body")]
-    svg("landly", W, Hh, "Landly: a gentler welcome to Canada. Your first 90 days, organized. English and French. Next.js, React, TypeScript, Tailwind.", "".join(b),
-      ".dash{animation:d 2s linear infinite}@keyframes d{to{stroke-dashoffset:-68}}.walk{animation:wk .9s ease-in-out infinite}@keyframes wk{50%{transform:translateY(-7px)}}"
-      ".sway{transform-origin:1000px 350px;animation:sw 5s ease-in-out infinite}@keyframes sw{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}"
-      ".fall{animation:fa 5s ease-in-out infinite}.f1{animation-delay:-2s}.f2{animation-delay:-3s}.f3{animation-delay:-1s}@keyframes fa{50%{transform:translate(-16px,26px)}}", 24)
-
 # ------------------------------------------------------------------ small cards, 620 x 480
 def card(name, bg, title, tech, ink, scene, css=""):
     svg(name, 620, 480, f"{title}. {tech}.", r(0, 0, 620, 480, bg) + scene + text(title, 36, 78, 52, ink) + text(tech, 38, 120, 29, ink, "body"), css, 24)
@@ -238,4 +215,4 @@ def link():
     b = r(0, 0, 620, 130, MINT) + r(0, 118, 620, 12, MINTD) + mascot(78, 108, 17, INK, DEEP, cls="bob", eye=CREAM) + text("See all my projects", 142, 78, 43, INK)
     svg("repos", 620, 130, "See all my projects", b, "", 20)
 
-for fn in (hero, landly, records, buddy, todo, staff, tools, link): fn()
+for fn in (hero, records, buddy, todo, staff, tools, link): fn()
