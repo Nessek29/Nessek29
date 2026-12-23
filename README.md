@@ -2,6 +2,8 @@
 
 Hi, I'm Simbil, a software developer in Ottawa. I build full-stack web apps, and I'm now adding AI and automation to them. I recently completed the Web Development and Internet Applications program at Algonquin College, and I'm looking for my next role. The little character up there is my GitHub avatar. I gave it legs and a job.
 
+**[Visit my portfolio](https://nessek29.github.io/Portfolio-App/)** to try my projects in your browser.
+
 ## Projects
 
 <p>
